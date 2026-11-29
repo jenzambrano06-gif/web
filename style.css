@@ -1,0 +1,156 @@
+/* Styles for the Good Luck, Lawrence letter */
+:root{
+  --pink:#e99bb4;--rose:#bd6d89;--deep:#92516d;--blush:#fff0f4;
+  --cream:#fffaf1;--lav:#f4efff;--ink:#795b68;--gold:#e5bd79;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;padding:34px 15px 55px;
+  color:var(--ink);font-family:"Quicksand",sans-serif;
+  background-color:#fff5f6;
+  background-image:radial-gradient(#edc4d1 1px,transparent 1px),linear-gradient(135deg,#fff7f6,#ffeaf0 55%,#fff8ec);
+  background-size:22px 22px,cover;background-attachment:fixed;overflow-x:hidden;
+}
+body:before,body:after{content:"";position:fixed;width:220px;height:220px;border-radius:50%;filter:blur(3px);opacity:.38;z-index:-1}
+body:before{background:#f8cbd9;top:-100px;left:-90px}
+body:after{background:#f8e2ba;right:-100px;bottom:-100px}
+.floating{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.float{position:absolute;opacity:.65;animation:float 7s ease-in-out infinite;font-size:22px}
+.float:nth-child(1){left:6%;top:15%}.float:nth-child(2){right:8%;top:19%;animation-delay:1s}
+.float:nth-child(3){left:9%;bottom:15%;animation-delay:2s}.float:nth-child(4){right:7%;bottom:13%;animation-delay:1.5s}
+.float:nth-child(5){left:48%;top:5%;font-size:15px;animation-delay:.5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-17px) rotate(10deg)}}
+.wrap{position:relative;z-index:1;width:min(100%,760px);margin:auto}
+.paper{
+  position:relative;padding:clamp(23px,5vw,52px);
+  background:rgba(255,255,255,.94);border:2px solid #f3d5df;border-radius:28px;
+  box-shadow:0 18px 0 #edcbd5,0 28px 65px #a9687b24;
+  animation:pop .8s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.paper:before{content:"";position:absolute;inset:10px;border:1px dashed #f0c8d5;border-radius:20px;pointer-events:none}
+.tape{position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-2deg);width:110px;height:28px;background:#f7d9a9b8;border:1px solid #f1d2a0;border-radius:4px;box-shadow:0 2px 5px #9a6a4020}
+.header{text-align:center;position:relative}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:30px;background:#fff0f4;color:#b96d88;font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;border:1px solid #f8dbe4}
+.gears{display:flex;justify-content:center;align-items:center;gap:8px;margin:19px 0 8px}
+.gear{font-size:42px;display:inline-block;animation:spin 13s linear infinite}
+.gear.small{font-size:25px;animation-direction:reverse;animation-duration:9s}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{margin:0;color:var(--deep);font:700 clamp(38px,8vw,62px)/1.02 "Playfair Display",serif;letter-spacing:-1.8px}
+.subtitle{font:italic 600 clamp(20px,4vw,27px) "Playfair Display",serif;color:#d1849f;margin:12px 0 16px}
+.course{display:inline-block;background:#fff8ec;border:1px solid #f3e5cd;color:#a77c5b;border-radius:30px;padding:9px 15px;font-size:10px;font-weight:700;letter-spacing:1.5px}
+.intro{max-width:490px;margin:16px auto 0;font-size:13px;line-height:1.8;color:#987987}
+.photo-section{margin:28px auto 8px;text-align:center;max-width:340px;position:relative}
+.photo-wrap{width:min(100%,265px);aspect-ratio:4/4.45;margin:auto;padding:10px;background:#fff;border-radius:8px;box-shadow:0 7px 20px #9f65751c;transform:rotate(-2deg);border:1px solid #f1dce2;position:relative}
+.photo-wrap:after{content:"♡";position:absolute;right:-17px;bottom:12px;color:#dc8fa8;font-size:33px;transform:rotate(15deg)}
+#photoPreview{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
+.photo-placeholder{display:none;height:100%;border:1.5px dashed #e8b5c7;background:linear-gradient(145deg,#fff5f8,#fffaf2);align-items:center;justify-content:center;flex-direction:column;gap:9px;padding:15px;color:#b87991;border-radius:3px}
+.photo-placeholder.show{display:flex}
+.photo-placeholder .cam{font-size:42px}
+.photo-placeholder b{font:600 18px "Playfair Display",serif}
+.photo-placeholder span{font-size:11px;line-height:1.5}
+.upload{display:inline-block;margin-top:19px;background:#f9e3eb;color:#9f5d78;border:1px solid #f1cbd8;padding:10px 17px;border-radius:30px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
+.upload:hover{transform:translateY(-2px);background:#f5d5e0}
+.upload input{display:none}
+.note{font-size:10px;color:#b2949f;margin-top:8px}
+.washi{height:1px;border-top:2px dashed #efcbd6;margin:31px 0 25px;position:relative}
+.washi:after{content:"♡  ✧  ♡";position:absolute;left:50%;top:-13px;transform:translateX(-50%);background:white;padding:0 14px;color:#d78da6;letter-spacing:5px;font-size:15px}
+.letter{position:relative;font-size:14px;line-height:2;color:#765d68}
+.letter p{margin:0 0 16px}
+.letter strong{color:#b65f7e}
+.salutation{font:italic 600 24px "Playfair Display",serif;color:#a95f7b;margin-bottom:13px!important}
+.quote{
+  margin:24px 0;padding:23px 19px;text-align:center;position:relative;
+  background:linear-gradient(135deg,#fff1f5,#fff8ef);border:1px solid #f3d9df;border-radius:18px;
+  color:#a75d79;font:italic 600 19px/1.65 "Playfair Display",serif;
+}
+.quote:before{content:"❝";display:block;color:#e3a2b6;font-size:28px;line-height:1}
+.wishes{background:#fff9ef;border:1px solid #f2e4ce;border-radius:18px;padding:20px;margin:24px 0;position:relative}
+.wishes h2{margin:0 0 12px;color:#a4775f;font:600 21px "Playfair Display",serif}
+.wishes ul{padding:0;margin:0;list-style:none}
+.wishes li{font-size:12px;line-height:1.8;margin:8px 0}
+.wishes li:before{content:"✿";color:#d88da6;margin-right:9px}
+.sign{text-align:center;margin-top:27px}
+.sign p{margin:5px 0;font-size:13px}
+.sign .future{font:italic 600 clamp(22px,5vw,28px) "Playfair Display",serif;color:#a85f7c}
+.heart{display:inline-block;color:#df8ba5;animation:beat 1.3s infinite}
+@keyframes beat{50%{transform:scale(1.28)}}
+.button{border:0;border-radius:30px;padding:13px 22px;background:linear-gradient(135deg,#d889a4,#bd6d89);color:white;font:700 12px "Quicksand",sans-serif;letter-spacing:.3px;cursor:pointer;box-shadow:0 6px 16px #c47b9438;transition:.2s;margin-top:19px}
+.button:hover{transform:translateY(-3px);box-shadow:0 9px 20px #c47b9445}
+.secret{display:none;margin:16px auto 0;padding:16px;max-width:470px;border-radius:15px;background:#fff0f4;border:1px dashed #e8b1c3;color:#985b75;font:italic 16px/1.7 "Playfair Display",serif}
+.secret.show{display:block;animation:pop .35s ease}
+footer{text-align:center;padding:25px 5px 0;color:#b18595;font-size:10px;letter-spacing:1px}
+.confetti{position:fixed;top:-20px;z-index:5;pointer-events:none;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:0}}
+/* The letter starts as a little animated surprise envelope */
+.envelope-intro{
+  text-align:center;margin:10px auto 34px;padding:26px 15px 20px;
+  animation:pop .8s ease both;
+}
+.envelope-sparkles{color:#d88da6;letter-spacing:5px;font-size:18px;margin-bottom:14px;animation:twinkle 2s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.45;transform:scale(1.08)}}
+.envelope{
+  width:210px;height:142px;margin:0 auto;position:relative;
+  filter:drop-shadow(0 12px 14px #9c62722a);cursor:pointer;
+  animation:envelopeFloat 3s ease-in-out infinite;
+}
+@keyframes envelopeFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+.envelope-back{position:absolute;inset:0;background:#f4cbd7;border-radius:9px}
+.letter-peek{
+  position:absolute;z-index:1;left:18px;right:18px;top:10px;height:112px;
+  background:#fffdf9;border:1px solid #f0dce0;border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  color:#b66c88;font:italic 600 18px/1.5 "Playfair Display",serif;
+  animation:peek 2.5s ease-in-out infinite;
+}
+@keyframes peek{0%,100%{transform:translateY(12px)}50%{transform:translateY(-3px)}}
+.envelope-front{
+  position:absolute;z-index:3;inset:0;border-radius:9px;
+  background:linear-gradient(145deg,#f7dce4,#eeb9ca);
+  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+}
+.envelope-flap{
+  position:absolute;z-index:4;left:0;top:0;width:100%;height:75%;
+  background:#f8dce4;clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;transition:transform .8s ease;
+}
+.envelope-heart{
+  position:absolute;z-index:5;left:50%;top:54%;transform:translate(-50%,-50%);
+  font-size:29px;color:#fff;filter:drop-shadow(0 2px 2px #b66c8840);
+}
+.envelope-caption{margin:22px 0 0;color:#9e6c80;font:italic 600 21px "Playfair Display",serif}
+.tap-hint{font-size:10px;color:#b38e9b;letter-spacing:1px;margin:8px 0 0;text-transform:uppercase}
+.envelope-intro.opened .envelope-flap{transform:rotateX(180deg)}
+.envelope-intro.opened .envelope{animation:envelopeAway .8s ease forwards}
+@keyframes envelopeAway{to{transform:translateY(-30px) scale(.75);opacity:0}}
+.open-letter{margin-top:16px}
+.paper[hidden]{display:none}
+.paper.reveal{animation:paperReveal .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes paperReveal{from{opacity:0;transform:translateY(35px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* A separate sender-photo spot so both of you can be in the page */
+.from-me{
+  margin:30px auto 25px;padding:22px 15px 18px;max-width:440px;text-align:center;
+  background:linear-gradient(145deg,#fff5f7,#fffaf2);
+  border:1px dashed #e8bdcb;border-radius:19px;position:relative;
+}
+.from-heading{font:italic 600 21px "Playfair Display",serif;color:#a9607c;margin-bottom:17px}
+.sender-photo-frame{
+  width:150px;aspect-ratio:1/1;margin:auto;padding:7px;background:#fff;
+  border:1px solid #f0d5df;box-shadow:0 6px 16px #9f65751b;transform:rotate(2deg);
+}
+.sender-placeholder{
+  display:none;height:100%;background:#fff4f7;border:1px dashed #e8bdcb;
+  align-items:center;justify-content:center;flex-direction:column;gap:6px;
+  color:#b87991;padding:8px;
+}
+.sender-placeholder.show{display:flex}
+.sender-placeholder span{font-size:27px}
+.sender-placeholder b{font:600 14px "Playfair Display",serif}
+.sender-placeholder small{font-size:9px;line-height:1.4}
+#senderPreview{display:block;width:100%;height:100%;object-fit:cover}
+.sender-upload{margin-top:15px}
+.sender-caption{font-size:11px;color:#a98794;margin:10px 0 0}
+.from-you{font:italic 600 18px "Playfair Display",serif;color:#b56c87!important}
+@media(max-width:480px){body{padding:25px 12px 38px}.paper{border-radius:22px}.letter{font-size:13px}.float{opacity:.35}.envelope-intro{margin-bottom:24px}}
